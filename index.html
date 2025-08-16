@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amens Landing Page</title>
+    <link rel="icon" type="image/png" href="https://placehold.co/32x32/312e81/ffffff?text=N">
+    <!--
+      The "Inter" font is a modern, clean font often used for UI design.
+      Loading it from Google Fonts is a common practice.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!--
+      Tailwind CSS is a utility-first CSS framework. It provides a huge set of classes
+      that you can use directly in your HTML to build complex, responsive layouts
+      without writing a single line of custom CSS. This is the CDN link,
+      which is perfect for a self-contained single-file example like this.
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+          Custom styles for the hamburger menu functionality.
+          Tailwind doesn't handle the "toggle" state, so we need a little custom CSS
+          and JavaScript to make it work.
+        */
+        .mobile-menu.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-[Inter] bg-gray-50 text-gray-800">
+
+    <!-- Header Section -->
+    <!-- The header uses a flexbox layout to align items nicely on a single row. -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex-shrink-0 text-2xl font-bold text-gray-900">
+                Nexus
+            </a>
+
+            <!-- Desktop Navigation -->
+            <!-- The desktop nav is hidden on small screens and shown on medium screens and up. -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#features" class="text-gray-600 hover:text-gray-900 transition duration-300">Features</a>
+                <a href="#pricing" class="text-gray-600 hover:text-gray-900 transition duration-300">Pricing</a>
+                <a href="#testimonials" class="text-gray-600 hover:text-gray-900 transition duration-300">Testimonials</a>
+                <a href="#contact" class="text-gray-600 hover:text-gray-900 transition duration-300">Contact</a>
+            </nav>
+
+            <!-- CTA Button for Desktop -->
+            <!-- This button is only visible on medium screens and up. -->
+            <a href="#cta" class="hidden md:inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition duration-300">
+                Start Free Trial
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <!-- The hamburger icon is only visible on small screens. -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Panel -->
+    <!-- This full-screen menu panel is toggled by the mobile menu button. -->
+    <div id="mobile-menu" class="mobile-menu hidden md:hidden absolute top-0 left-0 w-full h-full bg-white z-40 p-6">
+        <div class="flex justify-end">
+            <button id="close-menu-button" class="p-2 rounded-md text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col items-center space-y-6 mt-12">
+            <a href="#features" class="text-2xl text-gray-600 hover:text-gray-900 transition duration-300">Features</a>
+            <a href="#pricing" class="text-2xl text-gray-600 hover:text-gray-900 transition duration-300">Pricing</a>
+            <a href="#testimonials" class="text-2xl text-gray-600 hover:text-gray-900 transition duration-300">Testimonials</a>
+            <a href="#contact" class="text-2xl text-gray-600 hover:text-gray-900 transition duration-300">Contact</a>
+            <a href="#cta" class="mt-8 px-8 py-4 text-lg font-medium rounded-md shadow-lg text-white bg-indigo-600 hover:bg-indigo-700 transition duration-300">
+                Start Free Trial
+            </a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <!-- This section is the main visual and CTA area, optimized for both desktop and mobile. -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-4">
+                        Streamline Your <span class="text-indigo-600">Projects,</span> Crush Your Goals.
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-500 mb-8">
+                        Nexus is the all-in-one project management tool that helps your team
+                        collaborate seamlessly and deliver results on time.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#cta" class="w-full sm:w-auto px-8 py-4 font-bold text-lg text-white bg-indigo-600 rounded-lg shadow-md hover:bg-indigo-700 transition duration-300">
+                            Start Your Free Trial
+                        </a>
+                        <a href="#" class="w-full sm:w-auto px-8 py-4 font-bold text-lg text-gray-800 bg-gray-200 rounded-lg shadow-md hover:bg-gray-300 transition duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <!-- Hero Image -->
+                <!-- The image scales with the viewport to remain responsive. -->
+                <div class="flex justify-center">
+                    <img src="https://placehold.co/600x400/312e81/ffffff?text=Product+Mockup" alt="Product Mockup" class="rounded-lg shadow-xl max-w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <!-- This section uses a grid to stack content on mobile and display columns on desktop. -->
+        <section id="features" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Key Features That Make a Difference</h2>
+                    <p class="text-lg text-gray-500 max-w-3xl mx-auto">
+                        Everything you need to manage your projects, teams, and timelines in one beautiful place.
+                    </p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex justify-center items-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-600 mb-4 mx-auto">
+                            <!-- Icon for Feature 1 -->
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Real-time Collaboration</h3>
+                        <p class="text-gray-500 text-center">
+                            Work on tasks together, leave comments, and share files in a single, organized workspace.
+                        </p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex justify-center items-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-600 mb-4 mx-auto">
+                            <!-- Icon for Feature 2 -->
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-2 4h-4m4 0a2 2 0 110-4m0 4a2 2 0 100-4m-4 4a2 2 0 110-4m0 4a2 2 0 100-4m4 0a2 2 0 110-4m0 4a2 2 0 100-4m-4 0a2 2 0 110-4m0 4a2 2 0 100-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Intuitive Task Management</h3>
+                        <p class="text-gray-500 text-center">
+                            Organize your workflow with customizable boards, lists, and calendars.
+                        </p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex justify-center items-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-600 mb-4 mx-auto">
+                            <!-- Icon for Feature 3 -->
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8L21 3m0 0l-5 5m5-5v13a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h13l-5 5m5-5L3 21" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Powerful Analytics</h3>
+                        <p class="text-gray-500 text-center">
+                            Track team performance and project health with beautiful, easy-to-read reports.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Users Say</h2>
+                    <p class="text-lg text-gray-500">
+                        Join thousands of happy teams using Nexus to get things done.
+                    </p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-gray-100 p-8 rounded-lg shadow-inner">
+                        <p class="text-xl text-gray-700 italic mb-4">
+                            "Nexus has completely transformed how our team works. Communication is smoother, and we're hitting our deadlines with ease."
+                        </p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40/2a3536/ffffff?text=JT" alt="J.T." class="rounded-full mr-4">
+                            <div>
+                                <p class="font-bold text-gray-800">Jane Turner</p>
+                                <p class="text-sm text-gray-500">Project Manager, Acme Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-gray-100 p-8 rounded-lg shadow-inner">
+                        <p class="text-xl text-gray-700 italic mb-4">
+                            "The intuitive interface and powerful features make it easy for my whole team to get on board. We couldn't live without it now!"
+                        </p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40/2a3536/ffffff?text=RS" alt="R.S." class="rounded-full mr-4">
+                            <div>
+                                <p class="font-bold text-gray-800">Robert Smith</p>
+                                <p class="text-sm text-gray-500">CTO, Tech Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <!-- A simple, powerful section to drive conversions. -->
+        <section id="cta" class="py-16 md:py-24 bg-indigo-600 text-white text-center">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Workflow?</h2>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+                    Get started with a free, no-credit-card-required trial. See how Nexus can
+                    revolutionize your team's productivity today.
+                </p>
+                <a href="#" class="px-8 py-4 font-bold text-lg text-indigo-600 bg-white rounded-lg shadow-md hover:bg-gray-100 transition duration-300">
+                    Get Started for Free
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Company Info -->
+            <div>
+                <h4 class="font-bold text-xl mb-4">Nexus</h4>
+                <p class="text-gray-400 text-sm">Simplifying project management for teams of all sizes.</p>
+            </div>
+            <!-- Links -->
+            <div>
+                <h4 class="font-bold mb-4">Product</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#features" class="hover:underline">Features</a></li>
+                    <li><a href="#pricing" class="hover:underline">Pricing</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Status</a></li>
+                </ul>
+            </div>
+            <!-- Resources -->
+            <div>
+                <h4 class="font-bold mb-4">Resources</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <!-- Legal -->
+            <div>
+                <h4 class="font-bold mb-4">Legal</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-sm mt-12">
+            &copy; 2025 Nexus. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu functionality -->
+    <script>
+        // Get the necessary elements from the DOM
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Toggle the 'hidden' class on the mobile menu when the button is clicked
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        // Close the mobile menu when the close button is clicked
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close the mobile menu when a navigation link is clicked
+        // This is useful for single-page sites to ensure a smooth transition
+        const navLinks = mobileMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
